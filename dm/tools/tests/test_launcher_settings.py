@@ -307,17 +307,16 @@ class LauncherSettingsTests(unittest.TestCase):
         self.assertNotEqual(conforms({'schema': 1, 'game': BOTW, 'settings': [{**row, 'kind': 'slider'}]}, schema, schema), [])
 
     def test_ultrawide_requires_mac_and_camera_stubs(self):
-        gid = '01008CF01BAAC000'
-        for platform, capability in [('mac', False), ('ios', True), ('mac', True)]:
-            with self.subTest(platform=platform, stubs=capability), tempfile.TemporaryDirectory() as tmp, \
+        for gid, platform, capability in [('01008CF01BAAC000', 'mac', False), (BOTW, 'ios', True), (BOTW, 'mac', True), ('01008CF01BAAC000', 'mac', True)]:
+            with self.subTest(gid=gid, platform=platform, stubs=capability), tempfile.TemporaryDirectory() as tmp, \
                     patch.object(settings.nacp, 'languages', return_value=['en-US']), patch.dict(os.environ, {'GFXAPI': 'nvn', 'SETTINGS_PLATFORM': platform}):
-                if capability: (Path(tmp) / 'main.fixups.tsv').write_text('# ULTRAWIDE\t1\n')
+                if capability: (Path(tmp) / 'main.fixups.tsv').write_text('# ULTRAWIDE\t0x780\n')
                 listed = settings.build(gid, tmp, Path(tmp) / 'control.nacp')
                 row = {s['env']: s for s in listed['settings']}.get('DM_ULTRAWIDE')
                 if platform == 'mac' and capability:
                     assert row is not None
                     self.assertEqual(row['default'], 'off')
-                    self.assertEqual([o[0] for o in row['options']], ['off', '2560x1080', '3440x1440', '3840x1600'])
+                    self.assertEqual([o[0] for o in row['options']], ['off', 'auto'])
                 else: self.assertIsNone(row)
 
     def test_render_base_goes_into_the_render_scale_row(self):

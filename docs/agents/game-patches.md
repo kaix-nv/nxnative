@@ -146,7 +146,7 @@ High-fanout (4+ functions) or multi-variant (3+ variants) exact-fingerprint patc
 | [The Legend of Heroes: Trails from Zero](#the-legend-of-heroes-trails-from-zero) | 0 | 0 | 0 | 1 | 0 | `game` → `engine` | `structural` |
 | [The Legend of Heroes: Trails into Reverie](#the-legend-of-heroes-trails-into-reverie) | 0 | 0 | 0 | 1 | 0 | `game` | `fingerprint` (2 variants) |
 | [The Legend of Zelda: Breath of the Wild](#the-legend-of-zelda-breath-of-the-wild) | 0 | 0 | 16 | 0 | 0 | `game` ×2 | `structural` |
-| [The Legend of Zelda: Echoes of Wisdom](#the-legend-of-zelda-echoes-of-wisdom) | 0 | 0 | 17 | 0 | 0 | `build` → `game` | `fixed` |
+| [The Legend of Zelda: Echoes of Wisdom](#the-legend-of-zelda-echoes-of-wisdom) | 0 | 0 | 19 | 0 | 0 | `build` → `game` | `fixed` |
 | [The Legend of Zelda: Link's Awakening](#the-legend-of-zelda-links-awakening) | 0 | 0 | 0 | 1 | 0 | `game` | `structural` |
 | [The Legend of Zelda: Ocarina of Time](#the-legend-of-zelda-ocarina-of-time) | 0 | 0 | 4 | 3 | 0 | `game` ×6 | `structural` |
 | [The Legend of Zelda: Tears of the Kingdom](#the-legend-of-zelda-tears-of-the-kingdom) | 0 | 0 | 16 | 0 | 0 | `game` ×2 | `structural` |
@@ -1000,26 +1000,28 @@ High-fanout (4+ functions) or multi-variant (3+ variants) exact-fingerprint patc
 
 - **`build` → `game`**, rendering, blocked: only one main verified, and 21 sites construct the same 16:9 literal. A match must distinguish the gameplay camera and all layout conversions, judgement: ultrawide camera, Ui2d and projected markers. The game supplies its own camera aspect and screen-space conversions, independent of the VI layer size
 
-- **1.1.0 `main`** `9f221e1a…` ([patches.py:51](../../dm/games/01008CF01BAAC000/patches.py#L51))
-  <details><summary>17 frame-step sites</summary>
+- **1.1.0 `main`** `9f221e1a…` ([patches.py:76](../../dm/games/01008CF01BAAC000/patches.py#L76))
+  <details><summary>19 stub sites</summary>
 
-  - frame step `+0x50b78`: Ui2d pane: preserve screen layout proportions
-  - frame step `+0x868e0`: Ui2d text: preserve screen layout proportions
-  - frame step `+0x348084`: camera default aspect (16:9 unless widened)
-  - frame step `+0x24e35ec`: projected marker: layout width
-  - frame step `+0x24e3670`: projected marker: left edge relative to centre
-  - frame step `+0x24ff390`: projected marker: layout width
-  - frame step `+0x24ff410`: projected marker: left edge relative to centre
-  - frame step `+0x24ff660`: projected marker: layout width
-  - frame step `+0x24ff6e0`: projected marker: left edge relative to centre
-  - frame step `+0x251bc58`: projected marker: layout width
-  - frame step `+0x251bcd4`: projected marker: left edge relative to centre
-  - frame step `+0x259bce4`: projected marker: layout width
-  - frame step `+0x259bd68`: projected marker: left edge relative to centre
-  - frame step `+0x2639f10`: projected marker: layout width
-  - frame step `+0x2639f94`: projected marker: left edge relative to centre
-  - frame step `+0x263ad94`: projected marker: layout width
-  - frame step `+0x263ae18`: projected marker: left edge relative to centre
+  - stub `+0x505a0`: Ui2d: fill the display with centered full-screen backgrounds
+  - stub `+0x50784`: Ui2d: fill the display with centered full-screen backgrounds
+  - stub `+0x50b78`: Ui2d pane: preserve screen layout proportions
+  - stub `+0x868e0`: Ui2d text: preserve screen layout proportions
+  - stub `+0x348084`: camera default aspect
+  - stub `+0x24e35ec`: projected marker width
+  - stub `+0x24e3670`: projected marker left edge
+  - stub `+0x24ff390`: projected marker width
+  - stub `+0x24ff410`: projected marker left edge
+  - stub `+0x24ff660`: projected marker width
+  - stub `+0x24ff6e0`: projected marker left edge
+  - stub `+0x251bc58`: projected marker width
+  - stub `+0x251bcd4`: projected marker left edge
+  - stub `+0x259bce4`: projected marker width
+  - stub `+0x259bd68`: projected marker left edge
+  - stub `+0x2639f10`: projected marker width
+  - stub `+0x2639f94`: projected marker left edge
+  - stub `+0x263ad94`: projected marker width
+  - stub `+0x263ae18`: projected marker left edge
 
   </details>
 

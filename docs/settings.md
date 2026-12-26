@@ -303,11 +303,13 @@ Click **Play** (or press Return) to start the game. ⌘Q or closing the window e
 
 Turn off **Show this window at launch** (the checkbox on the main page's last line) to start the game at once with your choices. Hold Option while the app opens to see the window again (a note under the checkbox says so once it is off). `DM_LAUNCHER=0` in the app's `env.txt` (`~/Library/Application Support/nxnative/<title ID>/env.txt`) or in its environment, or opening it with `open <app> --args --no-launcher`, also skips the window; your choices still apply. `DM_SAVED_CHOICES=0` starts with the tested defaults instead.
 
-### Ultrawide
+### Aspect ratio
 
-On a Mac with a supported game build, choose the shape closest to your display to see more of the scene on both sides. **Original** keeps the standard 16:9 view. **2560×1080**, **3440×1440** and **3840×1600** set the camera and picture proportions for the whole session. They keep the game's render resolution. A window of a different shape can still have bars.
+On a Mac, games with verified ultrawide support offer two choices. **Original (16:9)** keeps the game's framing and is the default. **Match Display** uses the aspect ratio of the screen the game opens on. On an ultrawide screen the camera shows more of the world on both sides. At 16:9 or narrower the view stays unchanged. A window with different proportions can still have bars.
 
-[Echoes of Wisdom 1.1.0](../dm/games/01008CF01BAAC000/README.md#ultrawide-on-mac) keeps the HUD and menus centered. Fixed scenes can expose edges normally outside the camera. Choose **Original** if that interferes with play. In an `env.txt`, set `DM_ULTRAWIDE` to `off` (default), `2560x1080`, `3440x1440` or `3840x1600`.
+The selection lasts for the session and leaves the render resolution alone. In [Echoes of Wisdom 1.1.0](../dm/games/01008CF01BAAC000/README.md#ultrawide-on-mac), the HUD stays centered. Some menu backgrounds are cropped vertically to fill the screen. If a scene loses detail or shows unfinished edges, choose **Original (16:9)**.
+
+For an `env.txt` or a capture, `DM_ULTRAWIDE` takes `off`, `auto` or a manual shape such as `3840x1600`. A manual shape sets the proportions only.
 
 ### Display mode
 
